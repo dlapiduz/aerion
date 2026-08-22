@@ -13,6 +13,7 @@
   import TermsDialog from './lib/components/TermsDialog.svelte'
   import OAuthMissingDialog from './lib/components/OAuthMissingDialog.svelte'
   import WhatsNewDialog from './lib/components/WhatsNewDialog.svelte'
+  import ShortcutsDialog from './lib/components/ShortcutsDialog.svelte'
   import CertificateDialog from './lib/components/settings/CertificateDialog.svelte'
   import ExtensionSettingsDialog from './lib/components/settings/ExtensionSettingsDialog.svelte'
   import ExtensionRail from './lib/components/rail/ExtensionRail.svelte'
@@ -153,6 +154,9 @@
   let showOAuthMissingDialog = $state(false)
   let oauthBuildStatus = $state({ google: true, microsoft: true, googleTesting: true })
   let pendingOAuthWarning = $state(false)
+
+  // Keyboard shortcuts cheat sheet (Ctrl+? / Ctrl+/)
+  let showShortcutsDialog = $state(false)
 
   // What's New (per-version) dialog state
   let showWhatsNewDialog = $state(false)
@@ -876,6 +880,26 @@
       if (KEY.LIST_COPY_TO(e)) {
         e.preventDefault()
         messageListRef.toggleCopyToDialog()
+        return
+      }
+    }
+
+    // Ctrl+? / Ctrl+/ toggles the shortcuts overlay. Handled BEFORE the dialog
+    // guard below so the same chord also closes it — once open, the overlay
+    // registers the guard and the early-return would otherwise swallow the key.
+    // Closing always works; opening is suppressed while another modal owns the
+    // guard, or while the composer is open (the composer closes itself on bare
+    // Escape via its own svelte:window handler, so an overlay stacked on top of
+    // it would close both at once).
+    if (KEY.SHOW_SHORTCUTS_HELP(e)) {
+      if (showShortcutsDialog) {
+        e.preventDefault()
+        showShortcutsDialog = false
+        return
+      }
+      if (!isDialogGuardActive() && !showComposer) {
+        e.preventDefault()
+        showShortcutsDialog = true
         return
       }
     }
@@ -1756,6 +1780,9 @@
   bind:open={showWhatsNewDialog}
   onAcknowledge={acknowledgeWhatsNew}
 />
+
+<!-- Keyboard shortcuts cheat sheet — toggled by Ctrl+? / Ctrl+/ -->
+<ShortcutsDialog bind:open={showShortcutsDialog} />
 
 <!-- Certificate TOFU Dialog (for background sync cert errors) -->
 <CertificateDialog

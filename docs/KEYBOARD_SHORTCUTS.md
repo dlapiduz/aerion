@@ -11,6 +11,7 @@ These shortcuts work anywhere in the application (unless in composer).
 | Shortcut | Action |
 |----------|--------|
 | `Ctrl+Q` | Quit application |
+| `Ctrl+?` / `Ctrl+/` | Show the keyboard shortcuts cheat sheet (same chord or `Escape` closes it) |
 | `Ctrl+N` | Compose new message |
 | `Ctrl+S` | Focus search bar |
 | `Ctrl+Shift+A` | Sync all accounts |
@@ -191,6 +192,7 @@ OTHER
   Ctrl + S            Search
   Ctrl + L            Load images
   Ctrl + Q            Quit
+  Ctrl + ?            Show shortcuts cheat sheet
   Escape              Clear/Close
 ```
 

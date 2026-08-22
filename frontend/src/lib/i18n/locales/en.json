@@ -978,5 +978,33 @@
       "successToast": "Write access enabled for {name}",
       "failureToast": "Failed to enable write access: {message}"
     }
+  },
+  "shortcutsHelp": {
+    "title": "Keyboard Shortcuts",
+    "closeHint": "Press Ctrl+? or Esc to close",
+    "fullReference": "Full reference",
+    "groups": {
+      "compose": "Compose",
+      "navigation": "Navigation",
+      "actions": "Actions",
+      "searchSync": "Search & Sync"
+    },
+    "labels": {
+      "newMessage": "New message",
+      "reply": "Reply",
+      "replyAll": "Reply all",
+      "forward": "Forward",
+      "focusPane": "Focus previous / next pane",
+      "folderNav": "Previous / next folder",
+      "listNav": "Move down / up in list",
+      "openConversation": "Open conversation",
+      "star": "Star / unstar",
+      "archive": "Archive",
+      "trash": "Move to trash",
+      "markRead": "Mark as read",
+      "focusSearch": "Focus search",
+      "syncAll": "Sync all accounts",
+      "switchExtension": "Switch extension"
+    }
   }
 }

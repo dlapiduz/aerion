@@ -97,6 +97,12 @@ export const LIST_MOVE_TO = (e: KeyboardEvent): boolean =>
 export const LIST_COPY_TO = (e: KeyboardEvent): boolean =>
   altOnly(e) && e.key === 'c'
 
+// Ctrl+? / Ctrl+/ — toggle the shortcuts help overlay. Both forms are accepted:
+// on most layouts '?' is Shift+/, but some have it unshifted, and Ctrl+/ is the
+// common convention elsewhere. Neither chord is otherwise bound in Aerion.
+export const SHOW_SHORTCUTS_HELP = (e: KeyboardEvent): boolean =>
+  ctrlOrMeta(e) && (e.key === '?' || e.key === '/')
+
 // Convenience: namespace export for predicates that the kit imports as a group.
 export const KEY = {
   LIST_NEXT,
@@ -118,6 +124,7 @@ export const KEY = {
   SIDEBAR_LAST,
   LIST_MOVE_TO,
   LIST_COPY_TO,
+  SHOW_SHORTCUTS_HELP,
 }
 
 // matchesAny is a small helper for cases where several predicates should be
